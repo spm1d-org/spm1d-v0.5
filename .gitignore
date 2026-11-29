@@ -1,0 +1,12 @@
+.DS_Store
+.ipynb_checkpoints
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info
+.pytest_cache
+.v4ref/
+
+doc/source/gallery/
+doc/build/
+doc/source/sg_execution_times.rst

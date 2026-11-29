@@ -1,0 +1,102 @@
+name: pytest-jiku-data
+
+#  Runs the dataset tests (tests/jiku-data/test_all_spm1d_v5.py)
+#
+#    repository_dispatch  sent by jiku-data's notify_spm1dv5.yml on every
+#                         push, the result is posted back to that commit as
+#                         the status "spm1dv5 tests".
+#                         
+#    workflow_dispatch    by hand, from the Actions tab, with any commit,
+#                         branch or tag.
+
+on:
+  repository_dispatch:
+    types: [ jiku-data-push ]
+  workflow_dispatch:
+    inputs:
+      jikudata_ref:
+        description: 'jiku-data commit, branch or tag to test'
+        required: true
+        default: 'main'
+
+permissions:
+  contents: read
+
+
+
+jobs:
+  pytest-jiku-data-job:
+    runs-on: ubuntu-24.04
+
+    steps:
+
+    - name: Checkout
+      uses: actions/checkout@v5
+
+    - name: Set up Python
+      uses: actions/setup-python@v6
+      with:
+        python-version: '3.12.7'
+
+    #  The dispatch payload arrives from outside this repository, so it is
+    #  validated before it reaches a shell command:  a full 40-character
+    #  commit hash, nothing else.
+    - name: Resolve jiku-data version
+      env:
+        EVENT: ${{ github.event_name }}
+        SHA: ${{ github.event.client_payload.sha }}
+        INPUT: ${{ github.event.inputs.jikudata_ref }}
+      run: |
+        if [ "$EVENT" = "repository_dispatch" ]; then
+          if ! echo "$SHA" | grep -Eq '^[0-9a-f]{40}$'; then
+            echo "invalid commit in dispatch payload: '$SHA'"; exit 1
+          fi
+          REF="$SHA"
+        else
+          if ! echo "$INPUT" | grep -Eq '^[A-Za-z0-9._/-]+$'; then
+            echo "invalid jiku-data ref: '$INPUT'"; exit 1
+          fi
+          REF="$INPUT"
+        fi
+        echo "JIKUDATA_REF=$REF" >> "$GITHUB_ENV"
+        echo "testing jiku-data at $REF"
+
+    #  This repository's requirements, minus the pinned jiku-data, then
+    #  jiku-data at the requested version.
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        grep -v '^jiku-data' requirements.txt > requirements_nodata.txt
+        pip install -r requirements_nodata.txt
+        pip install "jiku-data @ git+https://github.com/jiku-pro/jiku-data@$JIKUDATA_REF"
+
+    #  Only the dataset sweep.  test_data_package.py checks the pin in
+    #  requirements.txt, which this workflow deliberately bypasses.
+    - name: TESTS
+      id: tests
+      run: |
+        export PYTHONPATH="src"
+        python -c "import jikudata; print(jikudata.__file__)"
+        pytest tests/jiku-data/test_all_spm1d_v5.py
+
+    - name: Report result to jiku-data
+      if: always() && github.event_name == 'repository_dispatch'
+      env:
+        TOKEN: ${{ secrets.JIKUDATA_STATUS_TOKEN }}
+        OUTCOME: ${{ steps.tests.outcome }}
+        RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      run: |
+        case "$OUTCOME" in
+          success) STATE=success; DESC="dataset tests passed" ;;
+          failure) STATE=failure; DESC="dataset tests failed" ;;
+          *)       STATE=error;   DESC="tests did not run ($OUTCOME)" ;;
+        esac
+        if ! echo "$JIKUDATA_REF" | grep -Eq '^[0-9a-f]{40}$'; then
+          echo "no valid commit to report on"; exit 1
+        fi
+        curl -fsS -X POST \
+          -H "Accept: application/vnd.github+json" \
+          -H "Authorization: Bearer $TOKEN" \
+          -H "X-GitHub-Api-Version: 2022-11-28" \
+          "https://api.github.com/repos/jiku-pro/jiku-data/statuses/$JIKUDATA_REF" \
+          -d "{\"state\":\"$STATE\",\"context\":\"spm1dv5 tests\",\"description\":\"$DESC\",\"target_url\":\"$RUN_URL\"}"

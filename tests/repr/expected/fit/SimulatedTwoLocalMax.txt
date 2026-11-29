@@ -1,0 +1,9 @@
+GLMFit
+    y     : (12, 101) array
+    dvdim : 1
+    b     : (2, 101) array
+    e     : (12, 101) array
+    V     : None
+    h     : None
+    mse   : (101,) array
+    sse   : (101,) array

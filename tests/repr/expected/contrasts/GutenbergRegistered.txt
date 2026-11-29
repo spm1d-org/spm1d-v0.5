@@ -1,0 +1,4 @@
+[ContrastT
+    name : x
+    c    : [1 0]
+]

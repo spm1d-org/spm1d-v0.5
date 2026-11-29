@@ -1,0 +1,6 @@
+TestStatisticT
+    STAT : T
+    c    : (2,) array
+    z    : 9.46399
+    df0  : (1, 48)
+    df   : (1, 48)

@@ -1,0 +1,5 @@
+Design (TTEST_PAIRED)
+    _testname : ttest_paired
+    X         : (10, 1) array
+    contrasts : [list of 1 ContrastT objects]
+    df0       : (1, 9)

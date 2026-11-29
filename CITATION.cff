@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If spm1d contributes to published work, please cite the article below (preferred-citation) and the software version used."
+title: "spm1d: One-Dimensional Statistical Parametric Mapping"
+type: software
+authors:
+  - family-names: Pataky
+    given-names: Todd C.
+version: 0.5.0
+date-released: 2026-10-31
+license: GPL-3.0-or-later
+repository-code: "https://github.com/spm1d-org/spm1d-v0.5"
+url: "https://spm1d.org"
+keywords:
+  - statistics
+  - hypothesis testing
+  - random field theory
+  - functional data analysis
+  - time series
+  - biomechanics
+preferred-citation:
+  type: article
+  title: "One-dimensional statistical parametric mapping in Python"
+  authors:
+    - family-names: Pataky
+      given-names: Todd C.
+  journal: "Computer Methods in Biomechanics and Biomedical Engineering"
+  volume: 15
+  issue: 3
+  start: 295
+  end: 301
+  year: 2012
+  doi: "10.1080/10255842.2010.527837"

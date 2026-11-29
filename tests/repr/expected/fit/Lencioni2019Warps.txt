@@ -1,0 +1,9 @@
+GLMFit
+    y     : (50, 99) array
+    dvdim : 1
+    b     : (2, 99) array
+    e     : (50, 99) array
+    V     : None
+    h     : None
+    mse   : (99,) array
+    sse   : (99,) array

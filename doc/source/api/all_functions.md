@@ -1,0 +1,200 @@
+# All functions
+
+This page documents every public function in **spm1d**.
+
+Deprecated functions are highlighted in <span style="color: var(--spm1d-deprecated);">red text</span> below and are undocumented. For alternatives and replacements for the deprecated functions refer to these documents:
+
+- [Nonparametric inference](../start_here/migration.md#nonparametric-inference)
+- [Normality tests](../start_here/migration.md#normality-tests)
+- [Datasets](../start_here/migration.md#datasets)
+- {doc}`/theory/registration` (implements simple linear interpolation as in the deprecated `spm1d.util.interp`)
+- {func}`spm1d.prob.p_corrected_bonf` , {func}`spm1d.prob.p_critical_bonf`
+
+<br>
+<br>
+
+____
+
+- {func}`spm1d.geom.assemble_clusters <spm1d.geom.assemble_clusters>`
+- {func}`spm1d.geom.bwlabel <spm1d.geom.bwlabel>`
+- {func}`spm1d.geom.estimate_fwhm <spm1d.geom.estimate_fwhm>`
+- {func}`spm1d.geom.estimate_fwhm_mv <spm1d.geom.estimate_fwhm_mv>`
+- {func}`spm1d.geom.fwhm2lkc <spm1d.geom.fwhm2lkc>`
+- {func}`spm1d.geom.lkc2fwhm <spm1d.geom.lkc2fwhm>`
+- {func}`spm1d.geom.lkc2resels <spm1d.geom.lkc2resels>`
+- {func}`spm1d.geom.resel_counts <spm1d.geom.resel_counts>`
+- {func}`spm1d.geom.resel_counts_mv <spm1d.geom.resel_counts_mv>`
+- {func}`spm1d.geom.resels2lkc <spm1d.geom.resels2lkc>`
+- {func}`spm1d.io.load <spm1d.io.load>`
+- {func}`spm1d.io.save <spm1d.io.save>`
+- {func}`spm1d.plot.plot_ci <spm1d.plot.plot_ci>`
+- {func}`spm1d.plot.plot_ci_0d <spm1d.plot.plot_ci_0d>`
+- {func}`spm1d.plot.plot_ci_multisample <spm1d.plot.plot_ci_multisample>`
+- {func}`spm1d.plot.plot_ci_multisample_0d <spm1d.plot.plot_ci_multisample_0d>`
+- {func}`spm1d.plot.plot_cluster_barh <spm1d.plot.plot_cluster_barh>`
+- {func}`spm1d.plot.plot_cluster_bars <spm1d.plot.plot_cluster_bars>`
+- {func}`spm1d.plot.plot_cluster_bars_colorsplit <spm1d.plot.plot_cluster_bars_colorsplit>`
+- {func}`spm1d.plot.plot_cluster_patches <spm1d.plot.plot_cluster_patches>`
+- {func}`spm1d.plot.plot_design <spm1d.plot.plot_design>`
+- {func}`spm1d.plot.plot_effect <spm1d.plot.plot_effect>`
+- {func}`spm1d.plot.plot_effects <spm1d.plot.plot_effects>`
+- {func}`spm1d.plot.plot_effectsize <spm1d.plot.plot_effectsize>`
+- {func}`spm1d.plot.plot_errorcloud <spm1d.plot.plot_errorcloud>`
+- {func}`spm1d.plot.plot_mean_sd <spm1d.plot.plot_mean_sd>`
+- {func}`spm1d.plot.plot_roi <spm1d.plot.plot_roi>`
+- {func}`spm1d.plot.plot_spm <spm1d.plot.plot_spm>`
+- {func}`spm1d.plot.plot_spm_design <spm1d.plot.plot_spm_design>`
+- {func}`spm1d.plot.plot_spmi <spm1d.plot.plot_spmi>`
+- {func}`spm1d.plot.plot_spmi_p_values <spm1d.plot.plot_spmi_p_values>`
+- {func}`spm1d.plot.plot_spmi_threshold_label <spm1d.plot.plot_spmi_threshold_label>`
+- {func}`spm1d.plot.plot_validation <spm1d.plot.plot_validation>`
+- {func}`spm1d.plot.plot_validation_multi <spm1d.plot.plot_validation_multi>`
+- {func}`spm1d.plot.plot_variance_components <spm1d.plot.plot_variance_components>`
+- {func}`spm1d.prob.bonf <spm1d.prob.bonf>`
+- {func}`spm1d.prob.fdr <spm1d.prob.fdr>`
+- {func}`spm1d.prob.p_corrected_bonf <spm1d.prob.p_corrected_bonf>`
+- {func}`spm1d.prob.p_corrected_dirn <spm1d.prob.p_corrected_dirn>`
+- {func}`spm1d.prob.p_critical_bonf <spm1d.prob.p_critical_bonf>`
+- {func}`spm1d.prob.param <spm1d.prob.param>`
+- {func}`spm1d.prob.rft <spm1d.prob.rft>`
+- {func}`spm1d.prob.uncorr <spm1d.prob.uncorr>`
+- {func}`spm1d.rng.ancova <spm1d.rng.ancova>`
+- {func}`spm1d.rng.anova <spm1d.rng.anova>`
+- {func}`spm1d.rng.anova1 <spm1d.rng.anova1>`
+- {func}`spm1d.rng.anova1rm <spm1d.rng.anova1rm>`
+- {func}`spm1d.rng.anova2 <spm1d.rng.anova2>`
+- {func}`spm1d.rng.anova2onerm <spm1d.rng.anova2onerm>`
+- {func}`spm1d.rng.anova2rm <spm1d.rng.anova2rm>`
+- {func}`spm1d.rng.anova3 <spm1d.rng.anova3>`
+- {func}`spm1d.rng.anova3onerm <spm1d.rng.anova3onerm>`
+- {func}`spm1d.rng.anova3rm <spm1d.rng.anova3rm>`
+- {func}`spm1d.rng.anova3tworm <spm1d.rng.anova3tworm>`
+- {func}`spm1d.rng.ar1 <spm1d.rng.ar1>`
+- {func}`spm1d.rng.cca <spm1d.rng.cca>`
+- {func}`spm1d.rng.compound_symmetry <spm1d.rng.compound_symmetry>`
+- {func}`spm1d.rng.epsilon <spm1d.rng.epsilon>`
+- {func}`spm1d.rng.estimate_fwhm <spm1d.rng.estimate_fwhm>`
+- {func}`spm1d.rng.estimate_lkc <spm1d.rng.estimate_lkc>`
+- {func}`spm1d.rng.from_epsilon <spm1d.rng.from_epsilon>`
+- {func}`spm1d.rng.fwhm2lkc <spm1d.rng.fwhm2lkc>`
+- {func}`spm1d.rng.hotellings <spm1d.rng.hotellings>`
+- {func}`spm1d.rng.hotellings2 <spm1d.rng.hotellings2>`
+- {func}`spm1d.rng.hotellings_paired <spm1d.rng.hotellings_paired>`
+- {func}`spm1d.rng.lkc2fwhm <spm1d.rng.lkc2fwhm>`
+- {func}`spm1d.rng.mancova <spm1d.rng.mancova>`
+- {func}`spm1d.rng.manova1 <spm1d.rng.manova1>`
+- {func}`spm1d.rng.manova2 <spm1d.rng.manova2>`
+- {func}`spm1d.rng.manova3 <spm1d.rng.manova3>`
+- {func}`spm1d.rng.regress <spm1d.rng.regress>`
+- {func}`spm1d.rng.ttest <spm1d.rng.ttest>`
+- {func}`spm1d.rng.ttest2 <spm1d.rng.ttest2>`
+- {func}`spm1d.rng.ttest_paired <spm1d.rng.ttest_paired>`
+- {func}`spm1d.stats.ancova <spm1d.stats.ancova>`
+- {func}`spm1d.stats.anova1 <spm1d.stats.anova1>`
+- {func}`spm1d.stats.anova1rm <spm1d.stats.anova1rm>`
+- {func}`spm1d.stats.anova2 <spm1d.stats.anova2>`
+- {func}`spm1d.stats.anova2nested <spm1d.stats.anova2nested>`
+- {func}`spm1d.stats.anova2onerm <spm1d.stats.anova2onerm>`
+- {func}`spm1d.stats.anova2rm <spm1d.stats.anova2rm>`
+- {func}`spm1d.stats.anova3 <spm1d.stats.anova3>`
+- {func}`spm1d.stats.anova3nested <spm1d.stats.anova3nested>`
+- {func}`spm1d.stats.anova3onerm <spm1d.stats.anova3onerm>`
+- {func}`spm1d.stats.anova3rm <spm1d.stats.anova3rm>`
+- {func}`spm1d.stats.anova3tworm <spm1d.stats.anova3tworm>`
+- {func}`spm1d.stats.c.ancova <spm1d.stats.c.ancova>`
+- {func}`spm1d.stats.c.anova1 <spm1d.stats.c.anova1>`
+- {func}`spm1d.stats.c.anova1rm <spm1d.stats.c.anova1rm>`
+- {func}`spm1d.stats.c.anova2 <spm1d.stats.c.anova2>`
+- {func}`spm1d.stats.c.anova2nested <spm1d.stats.c.anova2nested>`
+- {func}`spm1d.stats.c.anova2onerm <spm1d.stats.c.anova2onerm>`
+- {func}`spm1d.stats.c.anova2rm <spm1d.stats.c.anova2rm>`
+- {func}`spm1d.stats.c.anova3 <spm1d.stats.c.anova3>`
+- {func}`spm1d.stats.c.anova3nested <spm1d.stats.c.anova3nested>`
+- {func}`spm1d.stats.c.anova3onerm <spm1d.stats.c.anova3onerm>`
+- {func}`spm1d.stats.c.anova3rm <spm1d.stats.c.anova3rm>`
+- {func}`spm1d.stats.c.anova3tworm <spm1d.stats.c.anova3tworm>`
+- {func}`spm1d.stats.c.cca <spm1d.stats.c.cca>`
+- {func}`spm1d.stats.c.hotellings <spm1d.stats.c.hotellings>`
+- {func}`spm1d.stats.c.hotellings2 <spm1d.stats.c.hotellings2>`
+- {func}`spm1d.stats.c.hotellings_paired <spm1d.stats.c.hotellings_paired>`
+- {func}`spm1d.stats.c.mancova <spm1d.stats.c.mancova>`
+- {func}`spm1d.stats.c.manova1 <spm1d.stats.c.manova1>`
+- {func}`spm1d.stats.c.manova2 <spm1d.stats.c.manova2>`
+- {func}`spm1d.stats.c.manova3 <spm1d.stats.c.manova3>`
+- {func}`spm1d.stats.c.normality <spm1d.stats.c.normality>`
+- {func}`spm1d.stats.c.regress <spm1d.stats.c.regress>`
+- {func}`spm1d.stats.c.ttest <spm1d.stats.c.ttest>`
+- {func}`spm1d.stats.c.ttest2 <spm1d.stats.c.ttest2>`
+- {func}`spm1d.stats.c.ttest_paired <spm1d.stats.c.ttest_paired>`
+- {func}`spm1d.stats.cca <spm1d.stats.cca>`
+- {func}`spm1d.stats.ci_onesample <spm1d.stats.ci_onesample>`
+- {func}`spm1d.stats.ci_pairedsample <spm1d.stats.ci_pairedsample>`
+- {func}`spm1d.stats.ci_twosample <spm1d.stats.ci_twosample>`
+- {func}`spm1d.stats.eqvartest <spm1d.stats.eqvartest>`
+- {func}`spm1d.stats.formula <spm1d.stats.formula>`
+- {func}`spm1d.stats.glm <spm1d.stats.glm>`
+- {func}`spm1d.stats.hotellings <spm1d.stats.hotellings>`
+- {func}`spm1d.stats.hotellings2 <spm1d.stats.hotellings2>`
+- {func}`spm1d.stats.hotellings_paired <spm1d.stats.hotellings_paired>`
+- {func}`spm1d.stats.mancova <spm1d.stats.mancova>`
+- {func}`spm1d.stats.manova1 <spm1d.stats.manova1>`
+- {func}`spm1d.stats.manova2 <spm1d.stats.manova2>`
+- {func}`spm1d.stats.manova3 <spm1d.stats.manova3>`
+- spm1d.stats.nonparam.anova1 — DEPRECATED
+- spm1d.stats.nonparam.anova1rm — DEPRECATED
+- spm1d.stats.nonparam.anova2 — DEPRECATED
+- spm1d.stats.nonparam.anova2nested — DEPRECATED
+- spm1d.stats.nonparam.anova2onerm — DEPRECATED
+- spm1d.stats.nonparam.anova2rm — DEPRECATED
+- spm1d.stats.nonparam.anova3 — DEPRECATED
+- spm1d.stats.nonparam.anova3nested — DEPRECATED
+- spm1d.stats.nonparam.anova3onerm — DEPRECATED
+- spm1d.stats.nonparam.anova3rm — DEPRECATED
+- spm1d.stats.nonparam.anova3tworm — DEPRECATED
+- spm1d.stats.nonparam.cca — DEPRECATED
+- spm1d.stats.nonparam.ci\_onesample — DEPRECATED
+- spm1d.stats.nonparam.ci\_pairedsample — DEPRECATED
+- spm1d.stats.nonparam.ci\_twosample — DEPRECATED
+- spm1d.stats.nonparam.hotellings — DEPRECATED
+- spm1d.stats.nonparam.hotellings2 — DEPRECATED
+- spm1d.stats.nonparam.hotellings\_paired — DEPRECATED
+- spm1d.stats.nonparam.manova1 — DEPRECATED
+- spm1d.stats.nonparam.regress — DEPRECATED
+- spm1d.stats.nonparam.ttest — DEPRECATED
+- spm1d.stats.nonparam.ttest2 — DEPRECATED
+- spm1d.stats.nonparam.ttest\_paired — DEPRECATED
+- spm1d.stats.normality.anova1 — DEPRECATED
+- spm1d.stats.normality.anova1rm — DEPRECATED
+- spm1d.stats.normality.anova2 — DEPRECATED
+- spm1d.stats.normality.anova2nested — DEPRECATED
+- spm1d.stats.normality.anova2onerm — DEPRECATED
+- spm1d.stats.normality.anova2rm — DEPRECATED
+- spm1d.stats.normality.anova3 — DEPRECATED
+- spm1d.stats.normality.anova3nested — DEPRECATED
+- spm1d.stats.normality.anova3onerm — DEPRECATED
+- spm1d.stats.normality.anova3rm — DEPRECATED
+- spm1d.stats.normality.anova3tworm — DEPRECATED
+- spm1d.stats.normality.dagostinoK2 — DEPRECATED
+- spm1d.stats.normality.k2.residuals — DEPRECATED
+- spm1d.stats.normality.regress — DEPRECATED
+- spm1d.stats.normality.residuals — DEPRECATED
+- spm1d.stats.normality.shapirowilk — DEPRECATED
+- spm1d.stats.normality.sw.residuals — DEPRECATED
+- spm1d.stats.normality.ttest — DEPRECATED
+- spm1d.stats.normality.ttest2 — DEPRECATED
+- spm1d.stats.normality.ttest\_paired — DEPRECATED
+- {func}`spm1d.stats.regress <spm1d.stats.regress>`
+- {func}`spm1d.stats.ttest <spm1d.stats.ttest>`
+- {func}`spm1d.stats.ttest2 <spm1d.stats.ttest2>`
+- {func}`spm1d.stats.ttest_paired <spm1d.stats.ttest_paired>`
+- {func}`spm1d.get_config <spm1d.get_config>`
+- spm1d.util.get\_dataset — DEPRECATED
+- spm1d.util.interp — DEPRECATED
+- {func}`spm1d.util.isequal <spm1d.util.isequal>`
+- spm1d.util.p\_corrected\_bonf — DEPRECATED
+- spm1d.util.p\_critical\_bonf — DEPRECATED
+- {func}`spm1d.util.smooth <spm1d.util.smooth>`
+
+
+<br>
+<br>

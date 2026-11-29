@@ -1,0 +1,13 @@
+SPM{t} (0D) inference
+    fn_name : ttest2
+    STAT    : T
+    z       : -1.86081
+    df      : (1, 18)
+Inference results:
+    method       : param
+    isparametric : True
+    alpha        : 0.05
+    dirn         : 0
+    zc           : 2.10092
+    h0reject     : False
+    p            : 0.07919

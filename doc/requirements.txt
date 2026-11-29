@@ -1,0 +1,9 @@
+#  documentation build requirements;  the package's own dependencies
+#  (../requirements.txt) are also needed because autodoc imports spm1d
+sphinx>=7.2
+sphinx-book-theme>=1.1
+myst-parser>=2.0
+sphinx-copybutton>=0.5
+sphinx-design>=0.5
+sphinx-gallery>=0.17
+jiku-data>=0.2.1

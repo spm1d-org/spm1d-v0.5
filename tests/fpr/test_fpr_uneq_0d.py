@@ -1,0 +1,46 @@
+'''
+Unit tests for validating the false positive rates (FPR) of spm1d
+hypothesis tests for 0D data and for the case of unequal variance
+(i.e., when groups do not have constant variance)
+
+NOTE!!!  These FPR unit tests are NOT meant to be comprehensive
+numeric FPR validations. Instead, they aim to aid development,
+to ensure that tweaks to spm1d core code do not affect expected
+FPRs. Thus only a relatively narrow range of FPR validations
+are implemented below, with pre-selected parameters to ensure
+approximate FPR repeatability.
+
+More thorough validation possibilities are available in:
+    spm1d.util._val
+'''
+
+import pytest
+import numpy as np
+from spm1d.util._val._ui import *
+
+pytestmark = [pytest.mark.fpr,
+              pytest.mark.filterwarnings(
+                  'ignore::spm1d.exceptions.SPM1DDimensionWarning')]
+
+
+def test_ttest2():
+    np.random.seed(1)
+    val = val_ttest2((12,5), (5,1), niter=1000, valtype='h0', cov_model='unstructured')
+    assert val.isvalid
+
+def test_anova1():
+    np.random.seed(9)
+    val = val_anova1((12,5,5), (5,1,1), niter=1000, valtype='h0', cov_model='unstructured')
+    assert val.isvalid
+
+def test_anova1rm():
+    np.random.seed(10)
+    val = val_anova1rm(9, (5,1,1), niter=1000, valtype='h0', cov_model='unstructured')
+    assert val.isvalid
+
+def test_anova2():
+    np.random.seed(24)
+    val = val_anova2([[12,5],[5,5]], [(5,1),(1,1)], niter=1000, valtype='h0', cov_model='unstructured')
+    assert val.isvalid_omnibus
+
+

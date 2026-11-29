@@ -1,0 +1,94 @@
+name: pytest
+
+#  "quick"  -- the full suite (false-positive-rate simulations included) on
+#              Linux with one Python.
+#  "matrix" -- the same suite across the operating systems and Python
+#              versions the package supports (python >= 3.10)
+
+on:
+  push:
+    branches: [ main, feature/** ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+
+
+jobs:
+
+  quick:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+
+    steps:
+
+    - name: Checkout
+      uses: actions/checkout@v5
+
+    - name: Set up Python
+      uses: actions/setup-python@v6
+      with:
+        python-version: '3.12'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: Install v0.4 reference
+      run: |
+        pip install --target .v4ref --no-deps "spm1d==0.4.58"
+        mv .v4ref/spm1d .v4ref/spm1d_v4
+
+    - name: TESTS
+      run: |
+        export PYTHONPATH="src"
+        pytest
+
+
+  matrix:
+    if: github.event_name != 'push'
+    name: ${{ matrix.os }} / py${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-24.04, macos-latest, windows-latest ]
+        python-version: [ '3.10', '3.11', '3.12', '3.13', '3.14' ]
+
+    #  bash on every runner, so that the steps below read the same on Windows
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+
+    - name: Checkout
+      uses: actions/checkout@v5
+
+    - name: Set up Python
+      uses: actions/setup-python@v6
+      with:
+        python-version: ${{ matrix.python-version }}
+
+    - name: Display Python version
+      run: python -c "import sys; print(sys.version)"
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: Install v0.4 reference
+      run: |
+        pip install --target .v4ref --no-deps "spm1d==0.4.58"
+        mv .v4ref/spm1d .v4ref/spm1d_v4
+
+    - name: TESTS
+      run: |
+        export PYTHONPATH="src"
+        pytest

@@ -1,0 +1,16 @@
+[ClusterWithInference
+    centroid  : (58.115, -4.317)
+    endpoints : (45.904, 70.176)
+    extent    : 24.272
+    height    : -2.965
+    integral  : 36.511
+    iswrapped : False
+    max       : -5.206
+    min       : -2.965
+    nnodes    : 25
+    sign      : -1
+Inference
+    metric      : 1.09360
+    metric_type : extent_resels
+    p           : 0.00062
+]

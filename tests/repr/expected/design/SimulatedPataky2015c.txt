@@ -1,0 +1,5 @@
+Design (REGRESS)
+    _testname : regress
+    X         : (10, 2) array
+    contrasts : [list of 1 ContrastT objects]
+    df0       : (1, 8)

@@ -1,0 +1,11 @@
+numpy
+scipy
+matplotlib
+rft1d>=0.2.7
+ipython
+pytest
+h5py
+rich
+formulaic
+jiku-data>=0.2.1
+

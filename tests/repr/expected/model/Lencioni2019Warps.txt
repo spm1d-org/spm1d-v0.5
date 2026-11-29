@@ -1,0 +1,4 @@
+GeneralLinearModel
+    X   : (50, 2) array
+    df0 : (1, 48)
+    QQ  : None

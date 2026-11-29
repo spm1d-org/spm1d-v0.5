@@ -1,0 +1,46 @@
+[ClusterWithInference
+    centroid  : (8.519, -3.272)
+    endpoints : (7.786, 9.293)
+    extent    : 1.507
+    height    : -3.256
+    integral  : 0.063
+    iswrapped : False
+    max       : -3.299
+    min       : -3.256
+    nnodes    : 2
+    sign      : -1
+Inference
+    metric      : 0.15032
+    metric_type : extent_resels
+    p           : 0.04540
+, ClusterWithInference
+    centroid  : (19.724, -4.732)
+    endpoints : (10.250, 29.040)
+    extent    : 18.789
+    height    : -3.256
+    integral  : 31.002
+    iswrapped : False
+    max       : -5.906
+    min       : -3.256
+    nnodes    : 19
+    sign      : -1
+Inference
+    metric      : 1.87388
+    metric_type : extent_resels
+    p           : <0.00001
+, ClusterWithInference
+    centroid  : (80.906, 4.820)
+    endpoints : (70.037, 90.887)
+    extent    : 20.850
+    height    : 3.256
+    integral  : 34.401
+    iswrapped : False
+    max       : 5.754
+    min       : 3.256
+    nnodes    : 20
+    sign      : 1
+Inference
+    metric      : 2.07938
+    metric_type : extent_resels
+    p           : <0.00001
+]

@@ -1,0 +1,89 @@
+name: publish
+
+#  Publish a release by pushing a version tag.
+#
+#  Example:
+#
+#      git tag v0.5.0
+#      git push origin v0.5.0
+#
+#  The tag must match the package version ("v" + __version__) or the run stops.
+
+on:
+  push:
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-24.04
+
+    environment:
+      name: ${{ github.event_name == 'push' && 'pypi' || 'testpypi' }}
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+
+    - name: Checkout
+      uses: actions/checkout@v5
+      with:
+        persist-credentials: false
+
+    - name: Set up Python
+      uses: actions/setup-python@v6
+      with:
+        python-version: '3.12'
+
+    - name: Read the package version
+      run: |
+        set -euo pipefail
+        V=$(python -c "import re; s=open('src/spm1d/__init__.py').read(); print(re.search(r\"__version__\s*=\s*'([^']+)'\", s).group(1))")
+        echo "VERSION=$V" >> "$GITHUB_ENV"
+        echo "package version $V"
+
+    - name: Check the tag against the version
+      if: github.event_name == 'push'
+      run: |
+        set -euo pipefail
+        if [ "$GITHUB_REF_NAME" != "v$VERSION" ]; then
+          echo "tag $GITHUB_REF_NAME does not match __version__ $VERSION"; exit 1
+        fi
+        CODE=$(curl -s -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/spm1d/$VERSION/json")
+        if [ "$CODE" = "200" ]; then
+          echo "spm1d $VERSION is already on PyPI"; exit 1
+        fi
+        echo "releasing spm1d $VERSION"
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt build twine
+
+    - name: Install v0.4 reference
+      run: |
+        pip install --target .v4ref --no-deps "spm1d==0.4.58"
+        mv .v4ref/spm1d .v4ref/spm1d_v4
+
+    - name: Tests
+      run: |
+        export PYTHONPATH="src"
+        pytest
+
+    - name: Build
+      run: |
+        python -m build
+        twine check dist/*
+
+    - name: Publish to PyPI
+      if: github.event_name == 'push'
+      uses: pypa/gh-action-pypi-publish@release/v1
+
+    - name: Publish to TestPyPI
+      if: github.event_name == 'workflow_dispatch'
+      uses: pypa/gh-action-pypi-publish@release/v1
+      with:
+        repository-url: https://test.pypi.org/legacy/

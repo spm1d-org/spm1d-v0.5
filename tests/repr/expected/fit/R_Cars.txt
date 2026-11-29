@@ -1,0 +1,9 @@
+GLMFit
+    y     : (50, 1) array
+    dvdim : 0
+    b     : (2, 1) array
+    e     : (50, 1) array
+    V     : None
+    h     : None
+    mse   : [236.53168856]
+    sse   : [11353.52105109]

@@ -1,0 +1,7 @@
+SmoothnessEstimates
+    J      : 50
+    Q      : 99
+    e      : (50, 99) array
+    fwhm   : 17.535
+    lkc    : 9.306
+    resels : (1, 5.58896)

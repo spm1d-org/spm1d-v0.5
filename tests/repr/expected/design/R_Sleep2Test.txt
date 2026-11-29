@@ -1,0 +1,5 @@
+Design (TTEST2)
+    _testname : ttest2
+    X         : (20, 2) array
+    contrasts : [list of 1 ContrastT objects]
+    df0       : (1, 18)

@@ -1,0 +1,22 @@
+SPM{t} (1D) inference
+    fn_name : regress
+    STAT    : T
+    z       : (101,) array
+    r       : (101,) array
+    df      : (1, 48)
+Smoothness estimates:
+    fwhm    : 22.194
+    lkc     : 7.502
+    resels  : (1, 4.50566)
+Inference results:
+    method       : rft
+    isparametric : True
+    alpha        : 0.05
+    dirn         : 0
+    zc           : 2.96457
+    zmax         : 5.206
+    h0reject     : True
+    p_zmax       : <0.001
+    p_set        : 0.001
+    p_cluster    : [0.001]
+    p_point      : None
