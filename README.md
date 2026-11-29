@@ -5,16 +5,22 @@ smooth one-dimensional data (time series, trajectories, curves) using random fie
 
 Find this package useful? Please press star ★ , thank you!
 
+
+
+[![Python](https://img.shields.io/badge/Python-FFD43B?style=for-the-badge&logo=python&logoColor=blue)](https://www.python.org)
+[![Numpy](https://img.shields.io/badge/Numpy-777BB4?style=for-the-badge&logo=numpy&logoColor=white)](https://numpy.org)
+[![Scipy](https://img.shields.io/badge/SciPy-654FF0?style=for-the-badge&logo=SciPy&logoColor=white)](https://scipy.org)
 [![PyPI](https://img.shields.io/pypi/v/spm1d)](https://pypi.org/project/spm1d/)
 [![Python](https://img.shields.io/pypi/pyversions/spm1d)](https://pypi.org/project/spm1d/)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE.txt)
+![version](https://img.shields.io/badge/version-0.5.0-blue)
 
 
 ## Documentation
 
 - See the [gallery](https://spm1d.org/spm1d-v0.5/gallery) for an overview.
 - Full documentation is available [here](https://spm1d.org/spm1d-v0.5/).
-- **spm1d** 0.5 is a major new version. Code written for **spm1d** 0.4 may require relatively minor changes. Refer to: [changes from 0.4.](https://spm1d.org/spm1d-v0.5/start_here/migration)
+- **spm1d** 0.5 is a major new version. Refer to: [changes from 0.4.](https://spm1d.org/spm1d-v0.5/start_here/migration)
 
 
 
@@ -32,7 +38,7 @@ To also install the example datasets used in the documentation:
 pip install "spm1d[data]"
 ```
 
-to stay on 0.4 for an existing analysis use:
+to revert to version 0.4 use:
 
 ```bash
 pip install "spm1d<0.5"
@@ -56,22 +62,9 @@ print( ti )                       # threshold, clusters, p values
 ti.plot()                         # test statistic field with suprathreshold clusters
 ```
 
-![SPM{t} with its critical threshold and one suprathreshold cluster](https://raw.githubusercontent.com/spm1d-org/spm1d-v0.5/main/.github/readme_example.png)
-
-(The example datasets need `pip install "spm1d[data]"`.)
+![example analysis](https://raw.githubusercontent.com/spm1d-org/spm1d-v0.5/main/.github/readme_example.png)
 
 
-
-
-## Versions
-
-| Version | Status | Location |
-|---|---|---|
-| **0.5** (Python) | current | this repository · [PyPI](https://pypi.org/project/spm1d/) · [docs](https://spm1d.org/spm1d-v0.5/) |
-| 0.4 (Python) | maintenance only (bug fixes) | [spm1d-v0.4](https://github.com/spm1d-org/spm1d-v0.4) · [docs](https://spm1d.org/spm1d-v0.4/) |
-| 0.4 (MATLAB) | maintenance only (bug fixes) | [spm1d-matlab-v0.4](https://github.com/spm1d-org/spm1d-matlab-v0.4) |
-
-All versions are available at [spm1d.org](https://spm1d.org).
 
 
 
@@ -93,7 +86,7 @@ If spm1d contributes to published work, please cite:
 
 
 
-A machine-readable citation is in [CITATION.cff](CITATION.cff).
+Machine-readable citation: [CITATION.cff](CITATION.cff).
 
 
 
