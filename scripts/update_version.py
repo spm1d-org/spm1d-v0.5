@@ -17,6 +17,7 @@ HERE     = os.path.dirname( os.path.abspath( __file__ ) )
 ROOT     = os.path.dirname( HERE )
 INIT     = os.path.join( ROOT, 'src', 'spm1d', '__init__.py' )
 CITATION = os.path.join( ROOT, 'CITATION.cff' )
+README   = os.path.join( ROOT, 'README.md' )
 
 
 def current_version():
@@ -51,6 +52,10 @@ def main(argv):
     s = re.sub( r'^date-released: .*$', f'date-released: {today}', s, count=1, flags=re.M )
     open( CITATION, 'w' ).write( s )
     print( f'{os.path.relpath( CITATION, ROOT )}: version {new}, date-released {today}' )
+    s = open( README ).read()
+    s = re.sub( r'!\[version\]\(https://img\.shields\.io/badge/version-[^-]+-blue\)', f'![version](https://img.shields.io/badge/version-{new}-blue)', s, count=1 )
+    open( README, 'w' ).write( s )
+    print( f'{os.path.relpath( README, ROOT )}: version badge {new}' )
     return 0
 
 
