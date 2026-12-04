@@ -13,7 +13,7 @@ Find this package useful? Please press star ★ , thank you!
 [![PyPI](https://img.shields.io/pypi/v/spm1d)](https://pypi.org/project/spm1d/)
 [![Python](https://img.shields.io/pypi/pyversions/spm1d)](https://pypi.org/project/spm1d/)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE.txt)
-![version](https://img.shields.io/badge/version-0.5.0-blue)
+![version](https://img.shields.io/badge/version-0.5.1-blue)
 
 
 ## Documentation

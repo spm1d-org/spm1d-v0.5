@@ -22,7 +22,7 @@ DOI: 10.18637/jss.v071.i07
 # Copyright (C) 2026  Todd Pataky
 
 
-__version__ = '0.5.0'
+__version__ = '0.5.1'
 
 
 __all__ = ['exceptions', 'geom', 'io', 'prob', 'plot', 'rng', 'stats', 'util', 'settings', 'get_config']
