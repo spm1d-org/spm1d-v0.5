@@ -270,8 +270,19 @@ def _tidy_gallery_pages(app):
         with open( rst, 'w' ) as f:
             f.write( MARK + s )
 
+def _copy_update_notebooks(app, exception):
+    '''Copy the notebooks in updates/ and their rendered pages into the built site.'''
+    import glob, shutil
+    if (exception is not None) or (app.builder.format != 'html'):
+        return
+    dst = os.path.join( app.outdir, 'updates' )
+    os.makedirs( dst, exist_ok=True )
+    for ext in ('html', 'ipynb'):
+        for fpath in glob.glob( os.path.join( _HERE, 'updates', '*.' + ext ) ):
+            shutil.copy( fpath, dst )
 
 def setup(app):
+    app.connect( 'build-finished', _copy_update_notebooks )
     #  priority 400:  before sphinx-gallery generates the gallery
     app.connect( 'builder-inited', _refresh_static_thumbnails, priority=400 )
     #  priority 600:  after sphinx-gallery has written the gallery pages

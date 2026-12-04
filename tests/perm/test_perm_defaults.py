@@ -25,7 +25,7 @@ def test_hotellings_permuters_flip_whole_responses(rng):
     p0 = get_permuter( 'hotellings', 0 )( y0 )
     p1 = get_permuter( 'hotellings', 1 )( y1 )
     for p in (p0, p1):
-        assert p.N == J and p.nPermTotal == 2**J and p.labels0.size == J
+        assert p.N == J and p.nPermTotal == 2**(J-1) and p.labels0.size == J
     labels = np.zeros( J, dtype=int );  labels[0] = 1          # negate response 0 as a whole
     s      = np.ones( (J, 1) );  s[0] = -1
     assert p0.get_test_stat( labels ) == pytest.approx( _T2( s * y0 ) )
@@ -38,8 +38,8 @@ def test_exhaustive_paired_hotellings_with_a_region_completes(rng):
     ya, yb = rng.standard_normal( (10, 51, 3) ), rng.standard_normal( (10, 51, 3) )
     roi    = np.zeros( 51, dtype=bool );  roi[10:40] = True
     ti     = spm1d.stats.hotellings_paired( ya, yb ).inference( 0.05, method='perm', nperm=-1, roi=roi )
-    assert ti._iresults.extras['nuperm'] == 1024
-    assert 'all (1024)' in repr( ti )
+    assert ti._iresults.extras['nuperm'] == 512
+    assert 'all (512)' in repr( ti )
     assert np.ma.is_masked( ti.z ) and ti.roi.sum() == 30
 
 

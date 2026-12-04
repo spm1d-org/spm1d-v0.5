@@ -5,6 +5,13 @@
 import numpy as np
 
 
+def critical_value(Z, alpha):
+    '''Midpoint below the largest k = floor(alpha * nperm) permutation values.'''
+    Z = np.sort( Z, axis=0 )
+    k = int( np.floor( alpha * Z.shape[0] + 1e-9 ) )
+    return 0.5 * ( Z[-k] + Z[-(k + 1)] )
+
+
 class ProbCalc0DSingleStat(object):
     def __init__(self, stat, permuter, alpha=0.05, dirn=0):
         self.STAT      = stat
@@ -15,14 +22,13 @@ class ProbCalc0DSingleStat(object):
 
     def get_p_value(self, z):
         Z,dirn     = self.permuter.Z, self.dirn
-        if self.STAT=='T':  # use both tails for more accurate results
-            p0     = ( Z >  abs(z) ).mean()
-            p1     = ( Z < -abs(z) ).mean()
-            p      = p0 + p1
-            if dirn in [1,None]:
-                p  = (0.5 * p)  if (z>0) else (1 - 0.5*p)
-            elif dirn == -1:
-                p  = (0.5 * p)  if (z<0) else (1 - 0.5*p)
+        if self.STAT=='T':
+            if dirn == 0:
+                p  = ( np.abs(Z) > abs(z) ).mean()
+            elif dirn in [1,None]:
+                p  = ( Z > z ).mean()
+            else:
+                p  = ( Z < z ).mean()
         else:
             p      = ( Z > z ).mean()
         return p
@@ -35,12 +41,11 @@ class ProbCalc0DSingleStat(object):
         """
         a, dirn, Z = self.alpha, self.dirn, self.permuter.Z
         if (self.STAT == 'T') and (dirn == 0):
-            perc0 = 100*(0.5*a)
-            perc1 = 100*(1-0.5*a)
-            z0,z1 = np.percentile(Z, [perc0,perc1], method='midpoint')
-            zc    = 0.5 * (-z0 + z1)
+            zc    = critical_value( np.abs(Z), a )
+        elif (self.STAT == 'T') and (dirn == -1):
+            zc    = critical_value( -Z, a )
         else:
-            zc    = np.percentile(Z, 100*(1-a), method='midpoint')
+            zc    = critical_value( Z, a )
         return zc
 
 
@@ -51,6 +56,5 @@ class ProbCalc0DMultiStat(ProbCalc0DSingleStat):
         return p
 
     def get_z_critical(self):
-        perc     = 100*(1-self.alpha)
-        zc       = np.percentile(self.permuter.Z, perc, method='midpoint', axis=0)
+        zc       = critical_value( self.permuter.Z, self.alpha )
         return zc

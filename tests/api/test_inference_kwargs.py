@@ -11,21 +11,21 @@ from spm1d.exceptions import SPM1DKeywordError
 @pytest.fixture(scope='module')
 def t():
     np.random.seed(0)
-    return spm1d.stats.ttest( np.random.randn(10, 41) )     # 2**10 = 1024 unique sign flips
+    return spm1d.stats.ttest( np.random.randn(10, 41) )     # 2**10 = 1024 sign flips, 512 unique for two-tailed inference
 
 
 def test_default_nperm_is_all_unique_permutations_when_few(t):
     ti = t.inference(0.05, method='perm')
-    assert ti._iresults.nuperm == 1024
-    assert ti._iresults.nperm  == 1024
+    assert ti._iresults.nuperm == 512
+    assert ti._iresults.nperm  == 512
     t0 = spm1d.stats.ttest( np.random.randn(10) )
-    assert t0.inference(0.05, method='perm')._iresults.nperm == 1024
+    assert t0.inference(0.05, method='perm')._iresults.nperm == 512
 
 
 def test_default_nperm_is_10000_when_many():
     np.random.seed(1)
     ti = spm1d.stats.ttest( np.random.randn(20, 41) ).inference(0.05, method='perm')
-    assert ti._iresults.nuperm == 2**20
+    assert ti._iresults.nuperm == 2**19
     assert ti._iresults.nperm  == 10000
 
 
@@ -33,7 +33,7 @@ def test_specified_nperm_above_total_is_refused(t):
     with pytest.raises(ValueError, match='exceeds the total number'):
         t.inference(0.05, method='perm', nperm=5000)
     assert t.inference(0.05, method='perm', nperm=500)._iresults.nperm == 500
-    assert t.inference(0.05, method='perm', nperm=-1)._iresults.nperm == 1024
+    assert t.inference(0.05, method='perm', nperm=-1)._iresults.nperm == 512
 
 
 def test_alpha_below_the_smallest_achievable_p(t):

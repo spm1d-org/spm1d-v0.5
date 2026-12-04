@@ -298,8 +298,9 @@ def test_two_tailed_threshold_uses_the_full_alpha():
     P.dirn = 0
     P.build_pdf(-1)
     pc  = ProbCalc1DSingleStat('T', P, np.asarray(spm.z), 0.05, 0)
-    assert np.isclose( pc.get_z_critical(),
-                       np.percentile(P.Z, 95, method='midpoint') )
+    Z   = np.sort( P.Z )
+    k   = int( 0.05 * Z.size )
+    assert np.isclose( pc.get_z_critical(), 0.5 * ( Z[-k] + Z[-(k+1)] ) )
 
 
 def _eekhoff_data(n=4, seed=0):
@@ -316,11 +317,12 @@ def test_the_two_tailed_bug_on_the_dataset_that_found_it():
     P = get_permuter('ttest2', 1)(y1, y0, roi=None)
     P.dirn = 0
     P.build_pdf(-1)
-    new = np.percentile( P.Z, 95, method='midpoint' )
-    old = np.percentile( P.ZZ.max(axis=1), 97.5, method='midpoint' )
+    Z   = np.sort( P.Z )
+    new = 0.5 * ( Z[-1] + Z[-2] )
+    old = np.percentile( np.vstack( [P.ZZ, -P.ZZ] ).max(axis=1), 97.5, method='midpoint' )
     par = float( spm1d.stats.ttest2(y1, y0, cov_model='iid').inference(0.05, dirn=0).zc )
     assert np.isclose( old, 10.1554, atol=1e-3 )
-    assert np.isclose( new,  6.1879, atol=1e-3 )
+    assert np.isclose( new, 12.6397, atol=1e-3 )
     assert np.isclose( par,  5.8874, atol=1e-3 )
     spmi = spm1d.stats.ttest2(y1, y0, cov_model='iid').inference(
                 0.05, method='perm', nperm=-1, dirn=0)

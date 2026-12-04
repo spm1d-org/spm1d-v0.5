@@ -3,6 +3,7 @@
 # Copyright (C) 2026  Todd Pataky
 
 import numpy as np
+from . probcalc0d import critical_value
 
 
 class ProbCalc1DSingleStat(object):
@@ -75,7 +76,7 @@ class ProbCalc1DSingleStat(object):
         Critical value of the permutation distribution.
         """
         a, Z    = self.alpha, self.permuter.Z
-        zc      = np.percentile(Z, 100 * (1 - a), method='midpoint')
+        zc      = critical_value( Z, a )
         self.zc = zc
         return zc
 
@@ -156,8 +157,7 @@ class ProbCalc1DMultiStat(ProbCalc1DSingleStat):
         return p
 
     def get_z_critical(self):
-        perc     = 100*(1-self.alpha)
-        zc       = np.percentile(self.permuter.Z, perc, method='midpoint', axis=0)
+        zc       = critical_value( self.permuter.Z, self.alpha )
         self.zc  = zc
         return zc
 

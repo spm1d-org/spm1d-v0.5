@@ -20,6 +20,7 @@ See the [gallery](gallery/index.rst) for an overview of **spm1d**'s functionalit
 :caption: Contents
 
 new_features
+updates/index
 install
 start_here/index
 gallery/index

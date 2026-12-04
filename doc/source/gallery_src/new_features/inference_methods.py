@@ -65,7 +65,7 @@ warnings.filterwarnings( 'ignore', category=spm1d.exceptions.SPM1DUncorrWarning 
 np.random.seed( 0 )                                       # reproducible permutations
 results = {}
 for method in ('rft', 'perm', 'fdr', 'bonf', 'uncorr'):
-    kwargs = dict( nperm=1000 ) if (method == 'perm') else {}
+    kwargs = dict( nperm=-1 ) if (method == 'perm') else {}
     results[method] = t.inference( 0.05, method=method, **kwargs )
 # sphinx_gallery_start_ignore
 warnings.filterwarnings( 'always', category=spm1d.exceptions.SPM1DUncorrWarning )   # spm1d's default filter

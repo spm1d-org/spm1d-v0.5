@@ -21,7 +21,7 @@ p = 0.05 this corresponds to a standard error of about 0.002 for
 The example below uses plantar arch angles from `Caravaggi et al. (2010)
 <https://doi.org/10.1111/j.1469-7580.2010.01261.x>`_ that were measured on ten
 participants during normal-speed and fast walking. For a paired t test with ten
-participants there are 1024 possible permutations. The exact permutation
+participants there are 512 possible permutations. The exact permutation
 threshold can therefore also be calculated using all of them (``nperm=-1``).
 
 Refer to :doc:`/theory/inference` for more details.
@@ -41,7 +41,7 @@ zc_all  = ti_all.zc  # exact threshold, using all 1024 permutations
 print( ti_all )
 
 np.random.seed( 0 )                  # the permutations are random;  seeding makes the figure reproducible
-NPERM   = [50, 100, 200, 500, 1000]
+NPERM   = [20, 50, 100, 200, 500]
 zc      = np.array( [[t.inference( 0.05, method='perm', nperm=n ).zc  for _ in range( 5 )]  for n in NPERM] )   # five repetitions for each nperm value
 
 # %%

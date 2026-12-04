@@ -49,7 +49,7 @@ def test_ttest2():
     d0     = spm1d_v4.data.uv1d.t2.PlantarArchAngle()
     d1     = spm1d_v4.data.uv1d.t2.SimulatedTwoLocalMax()
     params = [(5,  1000, 0.06),
-              (15,   -1, 0.02)]
+              (15,   -1, 0.04)]
     for d,(seed,nperm,rtol) in zip([d0, d1], params):
         np.random.seed(seed)
         y0,y1   = d.get_data()

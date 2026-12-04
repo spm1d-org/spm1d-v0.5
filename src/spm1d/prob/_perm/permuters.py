@@ -22,6 +22,8 @@ def _fold_and_max(Z, dirn):
     Z = np.asarray(Z)
     if dirn == 0:
         return np.array( np.ma.abs(Z).max(axis=1) )
+    if dirn == -1:
+        return (-Z).max(axis=1)
     return Z.max(axis=1)
 
 
@@ -181,6 +183,16 @@ class _Permuter1D(_Permuter):
 #---------------------------------------------------------------------------------
 
 class _PermuterOneSample(object):
+    @property
+    def halved(self):
+        '''True if every test statistic value occurs twice over all sign flips (T2 or two-tailed t).'''
+        return self.ismultivariate or (self.dirn == 0)
+
+    @property
+    def nPermTotal(self):
+        '''Number of unique permutations.'''
+        return 2**(self.N - 1) if self.halved else 2**self.N
+
     def _get_signs(self, labels):
         return -2*np.array(labels) + 1
 
@@ -194,6 +206,9 @@ class _PermuterOneSample(object):
         Z              = []
         if iterations==-1:
             LABELS     = itertools.product((0,1), repeat=self.N)
+            if self.halved:
+                # Negating all signs repeats z; fix first sign.
+                LABELS = ( (0,) + x  for x in itertools.product((0,1), repeat=self.N-1) )
             Z          = []
             for i,labels in enumerate(LABELS):
                 Z.append( self.get_test_stat(labels) )
@@ -228,7 +243,6 @@ class _PermuterOneSample0D(_PermuterOneSample, _Permuter0D):
         self.Z          = None                      # test statistic distribution
         self.mu         = 0 if mu is None else mu   # datum
         self.labels0    = np.array( [0]*self.N )    # original labels
-        self.nPermTotal = 2**self.N
         self.calc       = None                      # test statistic calculator (set by subclasses)
         self._set_stat_calculator()
 
@@ -247,7 +261,6 @@ class _PermuterOneSample1D(_PermuterOneSample, _Permuter1D):
         self.mu         = 0 if mu is None else mu   # datum
         self.roi        = None                      # region(s) of interest
         self.labels0    = np.array( [0]*self.J )    # original labels
-        self.nPermTotal = 2**self.J
         self.calc       = None                      # test statistic calculator (set by subclasses)
         self._set_stat_calculator()
         self._set_roi(roi)
@@ -358,7 +371,6 @@ class _PermuterTwoSample(object):
         self.J              = self.JA + self.JB
         self.labels0        = np.array( [0]*self.JA + [1]*self.JB )  # original labels
         self.labelsZeros    = np.array( [0]*self.J )
-        self.nPermTotal     = factorial(self.J) // ( factorial(self.JA)*factorial(self.JB) )
         self.calc           = None
         self.Z              = None
         self._set_stat_calculator()
@@ -371,6 +383,17 @@ class _PermuterTwoSample(object):
             cls             = calculators.CalculatorTtest2Studentized
         self.calc           = cls(self.JA, self.JB)
 
+    @property
+    def halved(self):
+        '''True if every z occurs twice over all permutations (JA=JB with T2 or two-tailed t).'''
+        return (self.JA == self.JB) and (self.ismultivariate or (self.dirn == 0))
+
+    @property
+    def nPermTotal(self):
+        '''Number of unique permutations.'''
+        n = factorial(self.J) // ( factorial(self.JA)*factorial(self.JB) )
+        return n // 2 if self.halved else n
+
     def _stack(self, yA, yB):
         return np.hstack( [yA, yB] ) if yA.ndim==1 else np.vstack( [yA, yB] )
 
@@ -378,7 +401,9 @@ class _PermuterTwoSample(object):
         iterations = self.resolve_nperm( iterations )
         pbar = super().build_pdf( iterations )
         if iterations==-1:
-            ONES            = itertools.combinations(range(self.J), self.JA)
+            ONES            = itertools.combinations(range(self.J), self.JB)
+            if self.halved:
+                ONES        = itertools.combinations(range(1, self.J), self.JB)
             Z               = []
             for i,ones in enumerate(ONES):
                 Z.append( self.get_test_stat_ones(ones) )
@@ -387,7 +412,7 @@ class _PermuterTwoSample(object):
             Z               = []
             for i in range(iterations):
                 pbar.update(i)
-                ones        = np.random.permutation(self.J)[:self.JA]
+                ones        = np.random.permutation(self.J)[:self.JB]
                 Z.append(  self.get_test_stat_ones(ones)  )
         self.Z              = np.asarray(Z)
         if self.dim==1:

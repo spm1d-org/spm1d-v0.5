@@ -10,6 +10,7 @@ from . import build_permuter
 def inference0d(STAT, z, alpha=0.05, dirn=0, testname=None, args=None, nperm=None, QQ=None):
     from . probcalc0d import ProbCalc0DSingleStat
     permuter = build_permuter( get_permuter(testname, 0), args, 0, None, QQ )
+    permuter.dirn = dirn
     permuter.build_pdf(  nperm  )
     permuter.check_alpha( alpha )
     probcalc = ProbCalc0DSingleStat(STAT, permuter, alpha, dirn)
@@ -27,6 +28,7 @@ def inference0d_multi(stat, z, alpha=0.05, dirn=0, testname=None, args=None, npe
     """
     from . probcalc0d import ProbCalc0DMultiStat
     permuter = build_permuter( get_permuter(testname, 0), args, 0, None, QQ )
+    permuter.dirn = dirn
     permuter.build_pdf(  nperm  )
     permuter.check_alpha( alpha )
     probcalc = ProbCalc0DMultiStat(stat, permuter, alpha, dirn)

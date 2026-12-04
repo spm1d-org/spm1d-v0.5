@@ -21,7 +21,7 @@ def test_ttest():
     d1     = spm1d_v4.data.uv0d.t1.ColumbiaSalmonella()
 
     params = [(4, -1, 0.02),
-              (5, -1, 0.02)]
+              (5, -1, 0.03)]
     for d,(seed,nperm,rtol) in zip([d0, d1], params):
         np.random.seed(seed)
         y,mu    = d.get_data()

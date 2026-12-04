@@ -64,7 +64,7 @@ def test_nfactors_excludes_the_subject_factor_in_every_rm_design(rng):
 def test_permutation_counts_are_printed_honestly(rng):
     y = rng.standard_normal( (8, 21) )
     ti = spm1d.stats.ttest( y ).inference( 0.05, method='perm', nperm=-1 )
-    assert 'nperm        : all (256)' in repr( ti ) and ti._iresults.extras['nuperm'] == 256
+    assert 'nperm        : all (128)' in repr( ti ) and ti._iresults.extras['nuperm'] == 128
     big = spm1d.stats.ttest2( rng.standard_normal( (30, 21) ), rng.standard_normal( (30, 21) ), cov_model='iid' ).inference( 0.05, method='perm', nperm=50 )
     assert big._iresults.extras['nuperm'] > 10**16                   # not capped at 1e9
     assert 'E+' in [ l for l in repr( big ).splitlines() if 'nuperm' in l ][0]
